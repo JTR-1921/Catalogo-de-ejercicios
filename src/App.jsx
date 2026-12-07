@@ -63,9 +63,7 @@ export default function App() {
     { id: 28, numero: "28", titulo: "Suma de Serie (8 a N)", categoria: "Estructuras Repetitivas", descripcion: "Calcula la suma consecutiva de números enteros desde 8 hasta un número enésimo N ingresado por el usuario.", componente: <Ejercicio28UI /> },
     { id: 29, numero: "29", titulo: "Control de Egresos de Caja", categoria: "Estructuras Repetitivas", descripcion: "Registra egresos diarios partiendo de un fondo de caja inicial de $371.00. El proceso finaliza al ingresar -1 como egreso centinela.", componente: <Ejercicio29UI /> },
     { id: 30, numero: "30", titulo: "Promedio de Notas", categoria: "Algoritmos Matemáticos", descripcion: "Calcula el promedio de dos notas ingresadas por el usuario y determina si aprueba o desaprueba según el promedio obtenido.", componente: <Ejercicio30UI /> }
-  ]; 
-
-
+  ];
 
   const TARJETAS_POR_PAGINA = 6;
   const [paginaActual, setPaginaActual] = useState(0);
@@ -76,40 +74,29 @@ export default function App() {
   const ejerciciosVisibles = listaEjercicios.slice(inicio, inicio + TARJETAS_POR_PAGINA);
 
   return (
-    <div
-      style={{
-        height: "100vh",
-        maxHeight: "100vh",
-        boxSizing: "border-box",
-        padding: "16px 24px",
-        display: "flex",
-        flexDirection: "column",
-        justifyContent: "space-between",
-        fontFamily: "system-ui, sans-serif",
-        overflow: "hidden"
-      }}
-    >
+    <div className="dashboard-container">
       {/* Header Compacto */}
-      <header style={{ textAlign: "center", flexShrink: 0, marginBottom: "12px" }}>
-        <h1 style={{ color: "#646cff", margin: "0 0 4px 0", fontSize: "1.75rem" }}>Catálogo Modular C# a React</h1>
+      <header className="dashboard-header">
+        <h1 className="dashboard-title">Catálogo Modular C# a React</h1>
         <p style={{ color: "#aaa", margin: "0 0 8px 0", fontSize: "0.85rem" }}>
           Página {paginaActual + 1} de {totalPaginas} | {listaEjercicios.length} ejercicios registrados
         </p>
 
         {/* Controles de Navegación Compactos */}
-        <div style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: "12px" }}>
+        <div style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: "10px", flexWrap: "wrap" }}>
           <button
             onClick={() => setPaginaActual((prev) => Math.max(0, prev - 1))}
             disabled={paginaActual === 0}
             style={{
-              padding: "6px 14px",
+              padding: "6px 12px",
               borderRadius: "4px",
               border: "1px solid #444",
               backgroundColor: paginaActual === 0 ? "#222" : "#646cff",
               color: paginaActual === 0 ? "#555" : "#fff",
               cursor: paginaActual === 0 ? "not-allowed" : "pointer",
               fontWeight: "bold",
-              fontSize: "0.85rem"
+              fontSize: "0.85rem",
+              whiteSpace: "nowrap"
             }}
           >
             ◀ Anterior
@@ -125,6 +112,7 @@ export default function App() {
                   height: "10px",
                   borderRadius: "50%",
                   border: "none",
+                  padding: 0,
                   backgroundColor: paginaActual === idx ? "#646cff" : "#444",
                   cursor: "pointer"
                 }}
@@ -136,14 +124,15 @@ export default function App() {
             onClick={() => setPaginaActual((prev) => Math.min(totalPaginas - 1, prev + 1))}
             disabled={paginaActual === totalPaginas - 1}
             style={{
-              padding: "6px 14px",
+              padding: "6px 12px",
               borderRadius: "4px",
               border: "1px solid #444",
               backgroundColor: paginaActual === totalPaginas - 1 ? "#222" : "#646cff",
               color: paginaActual === totalPaginas - 1 ? "#555" : "#fff",
               cursor: paginaActual === totalPaginas - 1 ? "not-allowed" : "pointer",
               fontWeight: "bold",
-              fontSize: "0.85rem"
+              fontSize: "0.85rem",
+              whiteSpace: "nowrap"
             }}
           >
             Siguiente ▶
@@ -153,8 +142,8 @@ export default function App() {
 
       {/* Contenedor Principal: Modal o Grid Integrado */}
       {ejercicioSeleccionado ? (
-        <section style={{ flex: 1, overflowY: "auto", backgroundColor: "#141414", padding: "16px", borderRadius: "8px", border: "1px solid #333" }}>
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "12px" }}>
+        <section className="ejercicio-modal">
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "8px", flexWrap: "wrap", marginBottom: "12px" }}>
             <span style={{ color: "#aaa", fontSize: "0.85rem" }}>Ejercicio activo: #{ejercicioSeleccionado.numero}</span>
             <button
               onClick={() => setEjercicioSeleccionado(null)}
@@ -169,51 +158,30 @@ export default function App() {
                 fontSize: "0.85rem"
               }}
             >
-              ✕ Cerrar y volver al catálogo
+              ✕ Cerrar y volver
             </button>
           </div>
           {ejercicioSeleccionado.componente}
         </section>
       ) : (
-        /* Grid de 2 filas x 3 columnas que se ajusta exacto a la pantalla */
-        <main
-          style={{
-            flex: 1,
-            display: "grid",
-            gridTemplateColumns: "repeat(3, 1fr)",
-            gridTemplateRows: "repeat(2, 1fr)",
-            gap: "14px"
-          }}
-        >
+        <main className="ejercicios-grid">
           {ejerciciosVisibles.map((ej) => (
-            <div
-              key={ej.id}
-              style={{
-                backgroundColor: "#1e1e1e",
-                border: "1px solid #333",
-                borderRadius: "8px",
-                padding: "14px",
-                display: "flex",
-                flexDirection: "column",
-                justifyContent: "space-between",
-                boxShadow: "0 2px 4px rgba(0,0,0,0.2)"
-              }}
-            >
+            <div key={ej.id} className="ejercicio-card">
               <div>
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "4px" }}>
-                  <span style={{ backgroundColor: "#646cff22", color: "#646cff", padding: "2px 6px", borderRadius: "4px", fontSize: "0.75rem", fontWeight: "bold" }}>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "8px", marginBottom: "6px" }}>
+                  <span style={{ backgroundColor: "#646cff22", color: "#646cff", padding: "2px 8px", borderRadius: "4px", fontSize: "0.75rem", fontWeight: "bold", whiteSpace: "nowrap" }}>
                     Ejercicio {ej.numero}
                   </span>
-                  <span style={{ fontSize: "0.7rem", color: "#888" }}>{ej.categoria}</span>
+                  <span style={{ fontSize: "0.72rem", color: "#888", textAlign: "right" }}>{ej.categoria}</span>
                 </div>
                 <h3 style={{ margin: "4px 0", color: "#fff", fontSize: "1rem" }}>{ej.titulo}</h3>
-                <p style={{ color: "#aaa", fontSize: "0.8rem", lineHeight: "1.3", margin: 0 }}>{ej.descripcion}</p>
+                <p style={{ color: "#aaa", fontSize: "0.82rem", lineHeight: "1.35", margin: 0 }}>{ej.descripcion}</p>
               </div>
 
               <button
                 onClick={() => setEjercicioSeleccionado(ej)}
                 style={{
-                  marginTop: "8px",
+                  marginTop: "12px",
                   padding: "8px",
                   backgroundColor: "#2a2a2a",
                   color: "#fff",
